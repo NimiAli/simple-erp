@@ -1,0 +1,109 @@
+{
+  "name": "simple-erp",
+  "version": "1.1.0",
+  "description": "简易本地ERP系统 - 支持产品管理、数据报表、高级筛选、数据导出、自动备份",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "erp",
+    "electron",
+    "vue",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "sql.js": "^1.10.3",
+    "vue": "^3.3.13"
+  },
+  "build": {
+    "appId": "com.simple-erp.app",
+    "productName": "SimpleERP",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/exceljs/**/*",
+      "node_modules/archiver/**/*",
+      "node_modules/dayjs/**/*",
+      "node_modules/fast-csv/**/*",
+      "node_modules/jszip/**/*",
+      "node_modules/readable-stream/**/*",
+      "node_modules/saxes/**/*",
+      "node_modules/tmp/**/*",
+      "node_modules/unzipper/**/*",
+      "node_modules/uuid/**/*",
+      "node_modules/setimmediate/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "SimpleERP-Setup-${version}.${ext}",
+      "sign": null,
+      "signingHashAlgorithms": []
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "订单管理系统",
+      "warningsAsErrors": false
+    },
+    "portable": {
+      "artifactName": "SimpleERP-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.business",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Office"
+    },
+    "extraResources": [
+      {
+        "from": "config.json",
+        "to": "config.json"
+      }
+    ]
+  }
+}
